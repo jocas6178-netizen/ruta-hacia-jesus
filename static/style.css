@@ -1,0 +1,581 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #10131c;
+    color: white;
+}
+
+
+/* =========================
+   INICIO
+========================= */
+
+.pantalla-inicio {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 30px;
+
+    background:
+        radial-gradient(circle at center,
+        #26334f 0%,
+        #10131c 60%);
+}
+
+.logo {
+    font-size: 90px;
+    margin-bottom: 15px;
+}
+
+.pantalla-inicio h1 {
+    font-size: 52px;
+    margin-bottom: 20px;
+}
+
+.descripcion {
+    max-width: 600px;
+    font-size: 20px;
+    line-height: 1.6;
+    color: #cbd0dc;
+}
+
+.historia {
+    max-width: 650px;
+
+    margin: 35px 0;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    background: rgba(255,255,255,0.07);
+
+    line-height: 1.7;
+}
+
+
+/* =========================
+   BOTONES
+========================= */
+
+.boton-principal {
+    display: inline-block;
+
+    padding: 16px 30px;
+
+    margin-top: 20px;
+
+    border-radius: 12px;
+
+    background: #e5b94c;
+
+    color: #171717;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    transition: 0.2s;
+}
+
+.boton-principal:hover {
+    transform: translateY(-3px);
+    background: #f1ca68;
+}
+
+.boton-secundario {
+
+    display: inline-block;
+
+    padding: 14px 25px;
+
+    margin-top: 20px;
+
+    border-radius: 10px;
+
+    background: #343a4a;
+
+    color: white;
+
+    text-decoration: none;
+}
+
+
+/* =========================
+   BARRA
+========================= */
+
+.juego {
+    min-height: 100vh;
+}
+
+.barra {
+
+    height: 70px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 0 40px;
+
+    background: #191d29;
+
+    border-bottom: 1px solid #303645;
+}
+
+.xp {
+    color: #e5b94c;
+    font-weight: bold;
+}
+
+.volver {
+    color: white;
+    text-decoration: none;
+}
+
+
+/* =========================
+   MAPA
+========================= */
+
+.mapa {
+
+    max-width: 1100px;
+
+    margin: auto;
+
+    padding: 60px 25px;
+
+    text-align: center;
+}
+
+.mapa h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.mapa > p {
+    color: #aeb5c4;
+    margin-bottom: 50px;
+}
+
+
+/* Camino */
+
+.camino {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(250px, 1fr));
+
+    gap: 25px;
+
+    margin-bottom: 40px;
+}
+
+
+/* =========================
+   ESTACIONES
+========================= */
+
+.estacion {
+
+    padding: 30px;
+
+    border-radius: 18px;
+
+    text-align: center;
+
+    transition: 0.2s;
+}
+
+.estacion.disponible {
+
+    background: #202638;
+
+    border: 2px solid #384158;
+
+    color: white;
+
+    text-decoration: none;
+}
+
+.estacion.disponible:hover {
+
+    transform: translateY(-7px);
+
+    border-color: #e5b94c;
+}
+
+.estacion.bloqueada {
+
+    background: #161923;
+
+    color: #555b69;
+
+    border: 2px solid #242936;
+}
+
+.numero {
+
+    width: 40px;
+
+    height: 40px;
+
+    margin: auto;
+
+    margin-bottom: 15px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #e5b94c;
+
+    color: #171717;
+
+    font-weight: bold;
+}
+
+.icono {
+    font-size: 50px;
+    margin-bottom: 15px;
+}
+
+.estacion h2 {
+    margin-bottom: 10px;
+}
+
+.estacion p {
+    color: #aeb5c4;
+    line-height: 1.5;
+}
+
+.completado,
+.jugar {
+
+    display: inline-block;
+
+    margin-top: 20px;
+
+    padding: 8px 14px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+
+    font-weight: bold;
+}
+
+.completado {
+    background: #254e38;
+    color: #74e3a0;
+}
+
+.jugar {
+    background: #e5b94c;
+    color: #171717;
+}
+
+
+/* =========================
+   ESTACIÓN
+========================= */
+
+.estacion-pagina {
+
+    max-width: 800px;
+
+    margin: auto;
+
+    padding: 50px 25px;
+
+    text-align: center;
+}
+
+.numero-grande {
+
+    font-size: 14px;
+
+    color: #e5b94c;
+
+    font-weight: bold;
+}
+
+.icono-grande {
+
+    font-size: 75px;
+
+    margin: 20px 0;
+}
+
+.estacion-pagina h1 {
+
+    font-size: 42px;
+
+    margin-bottom: 10px;
+}
+
+.estacion-pagina h3 {
+
+    color: #aeb5c4;
+
+    font-weight: normal;
+
+    margin-bottom: 35px;
+}
+
+.estacion-pagina .historia {
+
+    text-align: left;
+
+    margin: 30px auto;
+
+    background: #1c2130;
+}
+
+
+/* =========================
+   VERSÍCULO
+========================= */
+
+.versiculo {
+
+    padding: 30px;
+
+    margin: 30px 0;
+
+    border-radius: 18px;
+
+    background: #252b3c;
+
+    border-left: 5px solid #e5b94c;
+}
+
+.versiculo span {
+
+    color: #e5b94c;
+
+    font-weight: bold;
+}
+
+.versiculo p {
+
+    margin-top: 15px;
+
+    font-size: 22px;
+
+    line-height: 1.6;
+
+    font-style: italic;
+}
+
+
+/* =========================
+   PREGUNTA
+========================= */
+
+.pregunta {
+
+    margin-top: 40px;
+}
+
+.pregunta h2 {
+
+    margin-bottom: 25px;
+
+    font-size: 23px;
+}
+
+.pregunta form {
+
+    display: grid;
+
+    gap: 12px;
+}
+
+.opcion {
+
+    padding: 17px;
+
+    border-radius: 12px;
+
+    border: 2px solid #353c4f;
+
+    background: #1d2230;
+
+    color: white;
+
+    cursor: pointer;
+
+    font-size: 16px;
+
+    transition: 0.2s;
+}
+
+.opcion:hover {
+
+    border-color: #e5b94c;
+
+    background: #292f40;
+}
+
+
+/* =========================
+   RESULTADO
+========================= */
+
+.resultado {
+
+    margin-top: 35px;
+
+    padding: 35px;
+
+    border-radius: 20px;
+
+    background: #1c2130;
+}
+
+.resultado-icono {
+    font-size: 60px;
+    margin-bottom: 15px;
+}
+
+.correcto {
+    border: 2px solid #4b9b68;
+}
+
+.incorrecto {
+    border: 2px solid #9b4b4b;
+}
+
+
+/* =========================
+   FINAL
+========================= */
+
+.pantalla-final {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 40px;
+
+    background:
+        radial-gradient(circle at center,
+        #344d4a 0%,
+        #10131c 65%);
+}
+
+.final-icono {
+    font-size: 90px;
+    margin-bottom: 20px;
+}
+
+.pantalla-final h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.logro {
+
+    margin: 35px 0;
+
+    padding: 35px;
+
+    max-width: 500px;
+
+    width: 100%;
+
+    border-radius: 20px;
+
+    background: rgba(255,255,255,0.08);
+
+    border: 1px solid #465064;
+}
+
+.logro div {
+    font-size: 60px;
+}
+
+.logro h2 {
+    margin: 15px 0;
+}
+
+.logro strong {
+
+    display: block;
+
+    margin-top: 20px;
+
+    color: #e5b94c;
+
+    font-size: 24px;
+}
+
+.reflexion-final {
+
+    max-width: 650px;
+
+    line-height: 1.7;
+
+    color: #cbd0dc;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+
+    .barra {
+        padding: 0 20px;
+    }
+
+    .pantalla-inicio h1 {
+        font-size: 38px;
+    }
+
+    .mapa h1 {
+        font-size: 34px;
+    }
+
+    .estacion-pagina h1 {
+        font-size: 32px;
+    }
+
+    .pantalla-final h1 {
+        font-size: 36px;
+    }
+
+}

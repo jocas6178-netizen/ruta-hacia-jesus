@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Ruta hacia Jesús</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="pantalla-inicio">
+
+    <div class="logo">✝</div>
+
+    <h1>Ruta hacia Jesús</h1>
+
+    <p class="descripcion">
+        Una aventura para descubrir la historia,
+        el mensaje y el amor de Jesús.
+    </p>
+
+    <div class="historia">
+
+        <p>
+            No necesitas saber de la Biblia para comenzar.
+        </p>
+
+        <p>
+            Solo necesitas dar el primer paso.
+        </p>
+
+    </div>
+
+    <a href="{{ url_for('mapa') }}" class="boton-principal">
+        COMENZAR AVENTURA
+    </a>
+
+    <p class="pequeno">
+        Tu recorrido comienza aquí
+    </p>
+
+</div>
+
+</body>
+
+</html>

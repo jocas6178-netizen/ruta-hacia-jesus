@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Tu recorrido</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="juego">
+
+    <header class="barra">
+
+        <div>
+            ✝ <strong>Ruta hacia Jesús</strong>
+        </div>
+
+        <div class="xp">
+            ⭐ {{ xp }} XP
+        </div>
+
+    </header>
+
+
+    <main class="mapa">
+
+        <h1>Tu recorrido</h1>
+
+        <p>
+            Completa cada estación para avanzar.
+        </p>
+
+
+        <div class="camino">
+
+            {% for estacion in estaciones %}
+
+                {% if estacion.id == 1 or (estacion.id - 1) in completadas %}
+
+                    <a href="{{ url_for('estacion', id=estacion.id) }}"
+                       class="estacion disponible">
+
+                        <div class="numero">
+                            {{ estacion.id }}
+                        </div>
+
+                        <div class="icono">
+                            {{ estacion.icono }}
+                        </div>
+
+                        <h2>
+                            {{ estacion.titulo }}
+                        </h2>
+
+                        <p>
+                            {{ estacion.subtitulo }}
+                        </p>
+
+                        {% if estacion.id in completadas %}
+                            <span class="completado">
+                                ✓ COMPLETADA
+                            </span>
+                        {% else %}
+                            <span class="jugar">
+                                JUGAR →
+                            </span>
+                        {% endif %}
+
+                    </a>
+
+                {% else %}
+
+                    <div class="estacion bloqueada">
+
+                        <div class="numero">
+                            {{ estacion.id }}
+                        </div>
+
+                        <div class="icono">
+                            🔒
+                        </div>
+
+                        <h2>
+                            {{ estacion.titulo }}
+                        </h2>
+
+                        <p>
+                            Completa la estación anterior
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            {% endfor %}
+
+        </div>
+
+
+        {% if completadas|length == estaciones|length %}
+
+            <a href="{{ url_for('final') }}"
+               class="boton-principal">
+
+                🌅 VER FINAL
+
+            </a>
+
+        {% endif %}
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

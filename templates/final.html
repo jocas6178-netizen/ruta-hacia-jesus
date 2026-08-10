@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Fin de la Ruta</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="pantalla-final">
+
+    <div class="final-icono">
+        🌅
+    </div>
+
+    <h1>
+        Has llegado al final
+    </h1>
+
+    <p class="descripcion">
+
+        Pero conocer a Jesús no tiene por qué
+        terminar aquí.
+
+    </p>
+
+
+    <div class="logro">
+
+        <div>
+            🏆
+        </div>
+
+        <h2>
+            RUTA COMPLETADA
+        </h2>
+
+        <p>
+            Has recorrido las 6 estaciones.
+        </p>
+
+        <strong>
+            ⭐ {{ xp }} XP
+        </strong>
+
+    </div>
+
+
+    <div class="reflexion-final">
+
+        <h2>
+            ¿Qué sigue?
+        </h2>
+
+        <p>
+            Puedes continuar leyendo los Evangelios,
+            aprender más sobre la Biblia y buscar
+            una comunidad donde puedas crecer en la fe.
+        </p>
+
+    </div>
+
+
+    <a href="{{ url_for('inicio') }}"
+       class="boton-principal">
+
+        🔄 VOLVER A COMENZAR
+
+    </a>
+
+</div>
+
+</body>
+
+</html>

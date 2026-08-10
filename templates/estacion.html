@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ estacion.titulo }}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="juego">
+
+    <header class="barra">
+
+        <a href="{{ url_for('mapa') }}"
+           class="volver">
+
+            ← MAPA
+
+        </a>
+
+        <div class="xp">
+            ⭐ {{ xp }} XP
+        </div>
+
+    </header>
+
+
+    <main class="estacion-pagina">
+
+        <div class="numero-grande">
+            {{ estacion.id }}
+        </div>
+
+        <div class="icono-grande">
+            {{ estacion.icono }}
+        </div>
+
+
+        <h1>
+            {{ estacion.titulo }}
+        </h1>
+
+        <h3>
+            {{ estacion.subtitulo }}
+        </h3>
+
+
+        <div class="historia">
+
+            {% for parrafo in estacion.contenido.split('\n') %}
+
+                {% if parrafo.strip() %}
+
+                    <p>
+                        {{ parrafo.strip() }}
+                    </p>
+
+                {% endif %}
+
+            {% endfor %}
+
+        </div>
+
+
+        <div class="versiculo">
+
+            <span>📖 {{ estacion.versiculo }}</span>
+
+            <p>
+                "{{ estacion.texto_versiculo }}"
+            </p>
+
+        </div>
+
+
+        {% if correcto is not defined %}
+
+            <div class="pregunta">
+
+                <h2>
+                    ❓ {{ estacion.pregunta }}
+                </h2>
+
+                <form method="POST"
+                      action="{{ url_for('responder', id=estacion.id) }}">
+
+                    {% for opcion in estacion.opciones %}
+
+                        <button
+                            type="submit"
+                            name="respuesta"
+                            value="{{ loop.index0 }}"
+                            class="opcion">
+
+                            {{ opcion }}
+
+                        </button>
+
+                    {% endfor %}
+
+                </form>
+
+            </div>
+
+
+        {% elif correcto %}
+
+            <div class="resultado correcto">
+
+                <div class="resultado-icono">
+                    🎉
+                </div>
+
+                <h2>
+                    ¡Excelente!
+                </h2>
+
+                <p>
+                    Has completado esta estación.
+                </p>
+
+                <strong>
+                    +100 XP ⭐
+                </strong>
+
+                {% if estacion.id < 6 %}
+
+                    <a href="{{ url_for('mapa') }}"
+                       class="boton-principal">
+
+                        CONTINUAR →
+
+                    </a>
+
+                {% else %}
+
+                    <a href="{{ url_for('final') }}"
+                       class="boton-principal">
+
+                        🌅 TERMINAR RUTA
+
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+
+        {% else %}
+
+            <div class="resultado incorrecto">
+
+                <div class="resultado-icono">
+                    🤔
+                </div>
+
+                <h2>
+                    Casi...
+                </h2>
+
+                <p>
+                    Piensa nuevamente en lo que acabas de leer.
+                </p>
+
+                <a href="{{ url_for('estacion', id=estacion.id) }}"
+                   class="boton-secundario">
+
+                    INTENTAR DE NUEVO
+
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </main>
+
+</div>
+
+</body>
+
+</html>
